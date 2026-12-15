@@ -1,0 +1,318 @@
+/* =========================================================
+   Reportes: filtros, comparaciones, gráficos y rankings
+   ========================================================= */
+
+.report-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.8rem;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: var(--color-card);
+  padding: 0.75rem 0.9rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.report-toolbar__dates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+
+.report-toolbar__dates .field {
+  min-width: 150px;
+}
+
+/* ---------- Comparación con el periodo anterior ---------- */
+.comparison-panel {
+  border-color: #e7d3be;
+  background: linear-gradient(140deg, #f8ede1, var(--color-card) 65%);
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.comparison-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: rgba(255, 253, 249, 0.82);
+  padding: 0.9rem 1rem;
+}
+
+.comparison-item__label {
+  color: var(--color-muted);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.comparison-item__values {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.comparison-item__values strong {
+  color: var(--color-brown);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.comparison-item__values span {
+  color: var(--color-muted);
+  font-size: 0.73rem;
+}
+
+/* ---------- Rejilla de reportes ---------- */
+.reports-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  align-items: start;
+}
+
+.reports-grid .panel {
+  min-width: 0;
+}
+
+/* ---------- Gráficos ---------- */
+.chart {
+  width: 100%;
+  height: 285px;
+  margin-top: 0.35rem;
+}
+
+.chart--area {
+  height: 320px;
+}
+
+.chart--pie {
+  height: 305px;
+}
+
+.chart--bar {
+  height: 245px;
+}
+
+.chart-legend {
+  color: var(--color-brown-soft);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+}
+
+.recharts-default-tooltip {
+  border: 1px solid var(--color-line) !important;
+  border-radius: 10px !important;
+  background: var(--color-card) !important;
+  box-shadow: var(--shadow-md) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.78rem !important;
+}
+
+.recharts-tooltip-label {
+  color: var(--color-brown) !important;
+  font-weight: 500;
+}
+
+.recharts-text {
+  font-family: var(--font-body);
+}
+
+/* ---------- Rankings ---------- */
+.ranking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ranking-item {
+  display: grid;
+  grid-template-columns: 27px minmax(0, 1fr);
+  align-items: start;
+  gap: 0.6rem;
+}
+
+.ranking-item--no-position {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ranking-item__position {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-beige);
+  color: var(--color-brown);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.ranking-item__body {
+  min-width: 0;
+}
+
+.ranking-item__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.ranking-item__row strong {
+  overflow: hidden;
+  color: var(--color-brown);
+  font-size: 0.83rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ranking-item__row span {
+  color: var(--color-brown-soft);
+  font-size: 0.77rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ranking-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.22rem;
+}
+
+.ranking-item__meta > span {
+  color: var(--color-muted);
+  font-size: 0.7rem;
+}
+
+.ranking-item__track {
+  height: 5px;
+  margin-top: 0.35rem;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-beige);
+}
+
+.ranking-item__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-copper), var(--color-terracotta));
+  transition: width 400ms ease;
+}
+
+/* ---------- Resumen por método de pago ---------- */
+.payment-summary {
+  margin-top: 0.9rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.payment-summary li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: 0.8rem;
+  border-bottom: 1px dashed rgba(228, 217, 200, 0.8);
+  padding: 0.45rem 0;
+  font-size: 0.77rem;
+}
+
+.payment-summary li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.payment-summary li span:first-child {
+  color: var(--color-brown);
+  font-weight: 500;
+}
+
+.payment-summary li span:nth-child(2) {
+  color: var(--color-muted);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.payment-summary li strong {
+  color: var(--color-brown);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (max-width: 1120px) {
+  .reports-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .report-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .report-toolbar .segmented {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .report-toolbar__dates {
+    width: 100%;
+  }
+
+  .report-toolbar__dates .field {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .comparison-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chart,
+  .chart--area,
+  .chart--pie,
+  .chart--bar {
+    height: 260px;
+  }
+}
+
+@media (max-width: 480px) {
+  .report-toolbar__dates {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .payment-summary li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .payment-summary li span:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .payment-summary li strong {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+}
