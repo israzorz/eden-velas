@@ -2,7 +2,6 @@ import 'reflect-metadata';
 import { Logger, ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 import { env } from './config/env';
 
@@ -45,16 +44,21 @@ async function bootstrap(): Promise<void> {
 
   app.useStaticAssets(env.uploadsDir, { prefix: '/uploads/' });
 
-  const swaggerConfig = new DocumentBuilder()
-    .setTitle('Edén Velas API')
-    .setDescription(
-      'API de la tienda de velas Edén: autenticación, catálogo, inventario, ventas y reportes.',
-    )
-    .setVersion('1.0')
-    .addBearerAuth()
-    .build();
-  const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('api/docs', app, document);
+  // Generar el esquema completo consume memoria. Solo hace falta en desarrollo;
+  // en el plan pequeño de producción dejamos libre esa memoria al arrancar.
+  if (!env.isProduction) {
+    const { DocumentBuilder, SwaggerModule } = await import('@nestjs/swagger');
+    const swaggerConfig = new DocumentBuilder()
+      .setTitle('Edén Velas API')
+      .setDescription(
+        'API de la tienda de velas Edén: autenticación, catálogo, inventario, ventas y reportes.',
+      )
+      .setVersion('1.0')
+      .addBearerAuth()
+      .build();
+    const document = SwaggerModule.createDocument(app, swaggerConfig);
+    SwaggerModule.setup('api/docs', app, document);
+  }
 
   await app.listen(env.port);
   logger.log(`API disponible en http://localhost:${env.port}/api`);

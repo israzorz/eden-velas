@@ -1,7 +1,6 @@
 import { BadRequestException, Injectable, StreamableFile } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
-import PDFKit from 'pdfkit';
 import {
   saleItemCategory,
   toVelaDto,
@@ -425,6 +424,9 @@ export class ReportsService {
   }
 
   private async generatePdf(report: ReportDto): Promise<StreamableFile> {
+    // PDFKit solo se necesita al exportar un reporte; cargarlo aquí reduce la
+    // memoria que usa el proceso durante el arranque.
+    const { default: PDFKit } = await import('pdfkit');
     const formatMoneda = (valor: number) => roundMoney(valor);
     const buffer = await new Promise<Buffer>((resolve, reject) => {
       const doc = new PDFKit({
