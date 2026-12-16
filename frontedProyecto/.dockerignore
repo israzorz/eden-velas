@@ -1,0 +1,9 @@
+# No meter a la imagen
+node_modules
+dist
+.vercel
+
+# Secretos / config local: VITE_API_URL viene del build-arg del compose
+.env
+.env.*
+!.env.example

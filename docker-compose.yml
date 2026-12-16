@@ -1,0 +1,86 @@
+# ============================================================
+# Edén Velas · entorno completo con Docker
+#   Frontend (nginx)  → http://localhost:8080
+#   Backend  (NestJS) → http://localhost:3001/api
+#   MySQL            → solo interno (sin puerto público)
+#
+# Puertos DISTINTOS a tu flujo normal (5173 / 3000 / 3306)
+# para que puedas correr Docker y el dev en VS Code a la vez.
+#
+# Uso:
+#   docker compose up --build        (primera vez)
+#   docker compose up                (después)
+#   docker compose down              (parar, conserva datos)
+#   docker compose down -v           (parar y BORRAR la base)
+# ============================================================
+
+name: eden-velas
+
+services:
+  # ---------- MySQL ----------
+  db:
+    image: mysql:8.0
+    container_name: eden-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: eden_docker_2026
+      MYSQL_DATABASE: tienda_velas
+      TZ: America/La_Paz
+    volumes:
+      - db_data:/var/lib/mysql
+      # Importa el esquema + datos la PRIMERA vez que arranca el volumen.
+      # (synchronize: false → las tablas NO se crean solas, salen de este dump)
+      - ./backendProyecto/db/tienda_velas.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      # El primer arranque tarda (inicializa + importa el dump): no contar fallos
+      start_period: 180s
+    # Sin puertos públicos: imposible que choque con tu MySQL local (3306)
+    # ni exponer la base al exterior.
+
+  # ---------- Backend NestJS ----------
+  backend:
+    build: ./backendProyecto
+    container_name: eden-backend
+    restart: unless-stopped
+    ports:
+      - "3001:3000" # 3001 en tu máquina → 3000 dentro del contenedor
+    env_file:
+      - ./backendProyecto/.env # tu JWT_SECRET, SMTP de Gmail, etc.
+    environment:
+      # Overrides: lo de abajo GANA sobre el .env (el .env sigue diciendo
+      # localhost:3306 / 127.0.0.1, aquí la BD es el servicio `db`).
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USERNAME: root
+      DB_PASSWORD: eden_docker_2026
+      DB_DATABASE: tienda_velas
+      PUBLIC_BASE_URL: http://localhost:3001 # así las imágenes subidas cargan bien
+      UPLOADS_DIR: /app/uploads
+      CORS_ORIGINS: http://localhost:8080,http://localhost:5173
+    volumes:
+      - uploads_data:/app/uploads # fotos/PDFs subidos, sobreviven a `down`
+    depends_on:
+      db:
+        condition: service_healthy # espera a que MySQL esté listo
+
+  # ---------- Frontend React + nginx ----------
+  frontend:
+    build:
+      context: ./frontedProyecto
+      args:
+        VITE_API_URL: http://localhost:3001/api # se inyecta en el build
+    container_name: eden-frontend
+    restart: unless-stopped
+    ports:
+      - "8080:80" # 8080 en tu máquina → 80 (nginx) dentro del contenedor
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
+  uploads_data:

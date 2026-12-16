@@ -1,0 +1,14 @@
+# No meter a la imagen
+node_modules
+dist
+coverage
+uploads
+*.log
+
+# Secretos: el .env vive en env_file de docker-compose, no en la imagen
+.env
+.env.*
+!.env.example
+
+# El dump de la BD se monta desde el host, no hace falta copiarlo
+db
